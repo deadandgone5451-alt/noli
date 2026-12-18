@@ -18,7 +18,7 @@ local function decode_b64(b64)
         local c = string.find(chars, string.sub(b64, i+2, i+2), 1, true) - 1
         local d = string.find(chars, string.sub(b64, i+3, i+3), 1, true) - 1
         local n = a * 262144 + b * 4096 + c * 64 + d
-        decoded = decoded .. string.char(math.floor(n / 65536) %% 256, math.floor(n / 256) %% 256, n %% 256)
+        decoded = decoded .. string.char(math.floor(n / 65536) % 256, math.floor(n / 256) % 256, n % 256)
     end
     if string.sub(b64, -2) == "==" then decoded = string.sub(decoded, 1, -3)
     elseif string.sub(b64, -1) == "=" then decoded = string.sub(decoded, 1, -2) end
@@ -29,7 +29,7 @@ local function xor_decode(data, key)
     local result = ""
     for i = 1, #data do
         local srcByte = string.byte(data, i)
-        local keyByte = string.byte(key, (i - 1) %% #key + 1)
+        local keyByte = string.byte(key, (i - 1) % #key + 1)
         result = result .. string.char(bit32.bxor(srcByte, keyByte))
     end
     return result
@@ -55,3 +55,4 @@ if not result then error("Failed to decode with any key") end
 local fn, err = loadstring(result, "NOLI_NexusUI_Reanimate")
 if not fn then error("Failed to load: " .. tostring(err)) end
 fn()
+
