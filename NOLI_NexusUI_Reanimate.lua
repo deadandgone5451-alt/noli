@@ -109,7 +109,7 @@ local Insert = table.insert
 local Clear = table.clear
 
 local Global = (getgenv and getgenv()) or shared
-if not Global.GelatekHubConfig then Global.GelatekHubConfig = end
+if not Global.GelatekHubConfig then Global.GelatekHubConfig = {} end
 local Config = Global.GelatekHubConfig
 local PermanentDeath = Config["Permanent Death"] ~= false
 local KeepHairWelds = Config["Keep Hats On Head"] or false
