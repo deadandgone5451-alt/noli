@@ -55,4 +55,3 @@ if not result then error("Failed to decode with any key") end
 local fn, err = loadstring(result, "NOLI_NexusUI_Reanimate")
 if not fn then error("Failed to load: " .. tostring(err)) end
 fn()
-
