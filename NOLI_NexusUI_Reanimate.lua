@@ -156,7 +156,7 @@ local function GetScript(name, url)
 	end
 	local fn, err = loadstring(readfile(path), name)
 	if not fn then error("Failed to compile " .. name .. ": " .. tostring(err)) end
-	return fn()
+	return fn
 end
 
 -- ============================================================
