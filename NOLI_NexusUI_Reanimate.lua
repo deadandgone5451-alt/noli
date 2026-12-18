@@ -96,3 +96,5 @@ keyTab:AddButton({
 
 keyTab:AddLabel({ Name = "Valid keys: ADMIN_FEMYTHEGOAT, ADMIN_BREADTHEGOAT, BREADWARE_RULES, FEMY_ON_TOP" })
 keyTab:AddLabel({ Name = "Get a key from the script owner." })
+
+keyTab:AddLabel({ Name = "Get a key from the script owner." })
